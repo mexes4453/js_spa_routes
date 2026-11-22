@@ -1,7 +1,6 @@
 links
 -----
-*link: https://www.youtube.com/watch?v=6BozpmSjk-Y
-link: https://www.youtube.com/watch?v=JmSb1VFoP7w
+link: https://www.youtube.com/watch?v=6BozpmSjk-Y
 ---
 
 This video demonstrates how to great single page application and routes
@@ -9,20 +8,89 @@ management using plain javascript (vanilla)
 
 # Project setup
 ---------------
-npm init -y
-: Initialise the project directory to create package.json file
-
-npm i express
+npmjs.com : website for all node packages
 
 npm list express
 : check the version of express installed
 
+node --version
+: show the version of node being used or installed
+
+npm init -y
+: Initialise the project directory to create package.json file
+
+npm i <package_name> use only for particular project
+npm install -g  <package_name> use for all projects
+
+npm install 
+# installs packages if a package.json file is found in the directory
+
+npm uninstall <package_name>
+
+
+# Examples
+npm i express
+npm i nodemon --save-dev
+npm i nodemon -D
+: specify the package as a development dependencies in the package.json file.
+
+package.json
+------------
+scripts: {
+    "start": "node <path_to_script>    // $ npm start   # is same as "node <path_to_script>"
+    "dev"  : "nodemon <path_to_script> // $ npm run dev # is same as "nodemon <path_to_script>" 
+}
+
+git
+---
+git init
+git add .
+git commit -m "first commit"
+git branch -M main
+git push -u origin main
+
+
 
 Start server
 ------------
+nodemon ./src/js/server.js
 node ./src/js/server.js
 
 npx http-server . -p 3900
 : launch a server to serve the files in a current directory
 
 
+express middlewares
+-------------------
+https://www.youtube.com/watch?v=AZDTM0DiLG8
+
+
+CORS - cross origin resource sharing
+
+Response methods
+----------------
+res.end("Welcome")
+# to send raw text to client
+
+res.send('<h1> hello </h>');
+# send raw text with html tags.
+
+res.sendFile(path.join(pathProjDir, "templates", "index.html"));
+# send a file (html, ...)
+
+res.json( { err: err});
+# send json strings.
+
+
+
+Request methods
+---------------
+req.customProperty = 100;
+# Adds a variable (customProperty = 150) to the request.
+
+
+FULL Node js and Express training
+---------------------------------
+https://www.youtube.com/watch?v=Oe421EPjeBE&t=10955s
+
+time: 03:02:14

@@ -1,4 +1,5 @@
 import view_home from "../views/view_home.js"
+import view_post from "../views/view_post.js"
 
 console.log("js is loaded");
 
@@ -13,8 +14,8 @@ const router = async () => {
 
     // array of route objects
     const routes = [
-                      { path: "/", view: () => view_home},
-                      { path: "/post", view: () => console.log("Viewing posts") },
+                      { path: "/", view: view_home },
+                      { path: "/post", view: view_post },
                       { path: "/settings", view: () => console.log("Viewing settings") }
                    ];
 
