@@ -12,7 +12,7 @@ const svr = http.createServer( (req, res) => {
 
     // on open - read file in chunks
     fstream.on('open', () => { 
-        fstream.pipe()
+        fstream.pipe(res)
     });
 
     // on error

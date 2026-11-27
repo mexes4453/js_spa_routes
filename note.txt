@@ -1,13 +1,28 @@
+-------------------------------------------------------------------------------
 links
------
+-------------------------------------------------------------------------------
 link: https://www.youtube.com/watch?v=6BozpmSjk-Y
----
+time: 03:57:00
+
+next:
+link: https://www.youtube.com/watch?v=QLyvLnZ1X9s (next video)
+
+
+-------------------------------------------------------------------------------
+Documentation Website
+-------------------------------------------------------------------------------
+nodejs.org
+expressjs.com
+developer.mozilla.org # mime type, status codes
+
+
+
 
 This video demonstrates how to great single page application and routes
 management using plain javascript (vanilla)
-
+-------------------------------------------------------------------------------
 # Project setup
----------------
+-------------------------------------------------------------------------------
 npmjs.com : website for all node packages
 
 npm list express
@@ -67,13 +82,30 @@ https://www.youtube.com/watch?v=AZDTM0DiLG8
 
 CORS - cross origin resource sharing
 
+-------------------------------------------------------------------------------
 Response methods
-----------------
-res.end("Welcome")
-# to send raw text to client
+-------------------------------------------------------------------------------
+res.writeHead( 200, { 'content-type':'text/html'})
+res.writeHead( 200, { 'content-type':'text/plain'})
+# This modifies the response header to set specific information about the 
++ response like status_code, content-type.
 
+res.write("homepage")
+# Basically adds data to the body of the response
+# to send raw text to client
+# but requires method call (res.end()) to complete the response.
+
+res.end("Welcome")
+# basically adds data to the end of the response. similar to method res.write
+# to send raw text to client
+# this also indicate to the server that the response is completed.
+# think of it link adding '\n' in a string to indicate the end of a line.
+
+-- expressjs --
 res.send('<h1> hello </h>');
 # send raw text with html tags.
+
+res.status(200).send("xxxxxx");
 
 res.sendFile(path.join(pathProjDir, "templates", "index.html"));
 # send a file (html, ...)
@@ -82,15 +114,21 @@ res.json( { err: err});
 # send json strings.
 
 
-
 Request methods
 ---------------
 req.customProperty = 100;
 # Adds a variable (customProperty = 150) to the request.
+
+req.method 
+# returns the method (GET, POST, DELETE,... ) from the client 
+
+req.url 
+# show the url the client inputted or sent to reach the server.
+
 
 
 FULL Node js and Express training
 ---------------------------------
 https://www.youtube.com/watch?v=Oe421EPjeBE&t=10955s
 
-time: 03:02:14
+time: 05:06:00

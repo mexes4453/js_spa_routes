@@ -4,7 +4,11 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "nodemon src/js/server.js",
+    "svr1": "nodemon src/js/1401__tut_svr_http.js",
+    "svr2": "nodemon src/js/1402__tut_svr_http_file.js",
+    "svr3": "nodemon src/js/1403__tut_svr_express.js"
   },
   "keywords": [],
   "author": "",
